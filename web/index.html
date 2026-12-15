@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tidebreak</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/web/style.css">
+  <script type="module" src="/web/main.js"></script>
+</head>
+<body>
+  <div id="app">
+    <main id="stage">
+      <canvas id="board" aria-label="Game board" tabindex="0"></canvas>
+      <div id="curtain" hidden>
+        <div class="curtain-box">
+          <p id="curtain-text">Next player</p>
+          <button id="curtain-go" type="button">Show the board</button>
+        </div>
+      </div>
+      <div id="toast" role="status" aria-live="polite" hidden></div>
+    </main>
+    <aside id="side">
+      <header class="top">
+        <h1>Tidebreak</h1>
+        <button id="btn-new" type="button">New game</button>
+      </header>
+      <section id="status" aria-live="polite"></section>
+      <section id="controls">
+        <button id="btn-end" type="button" title="End turn (E)">End turn</button>
+        <button id="btn-undo" type="button" title="Undo the last move (U)">Undo</button>
+        <button id="btn-next" type="button" title="Next unit (N)">Next unit</button>
+        <button id="btn-raise" type="button" title="Sapper: raise a cell (R)">Raise</button>
+        <button id="btn-flood" type="button" aria-pressed="false" title="Show cells that flood next round (T)">Flood preview</button>
+      </section>
+      <section id="replay-bar" hidden>
+        <div class="replay-buttons">
+          <button id="rp-first" type="button" title="First">|&lt;</button>
+          <button id="rp-prev" type="button" title="Back one action">&lt;</button>
+          <button id="rp-play" type="button" title="Play / pause">Play</button>
+          <button id="rp-next" type="button" title="Forward one action">&gt;</button>
+          <button id="rp-last" type="button" title="Last">&gt;|</button>
+        </div>
+        <input id="rp-slider" type="range" min="0" max="0" value="0" aria-label="Replay position">
+        <div class="replay-row">
+          <span id="rp-label"></span>
+          <select id="rp-view" aria-label="Replay view">
+            <option value="all">Everything</option>
+            <option value="0">Teal's view</option>
+            <option value="1">Orange's view</option>
+          </select>
+        </div>
+      </section>
+      <section id="tide"></section>
+      <section id="unit"></section>
+      <section id="cell"></section>
+      <section class="log-box">
+        <h2>Log</h2>
+        <ol id="log" aria-live="polite"></ol>
+      </section>
+      <p class="keys">Keys: N next unit, E end turn, U undo, R raise, T flood preview, Esc cancel.</p>
+    </aside>
+  </div>
+
+  <dialog id="dlg-new">
+    <form id="form-new" method="dialog">
+      <h2>New game</h2>
+      <label>Mode
+        <select id="new-mode" name="mode">
+          <option value="ai0">Play Teal against the AI (you move first)</option>
+          <option value="ai1">Play Orange against the AI</option>
+          <option value="hotseat">Two players on this computer</option>
+          <option value="watch">Watch the AI play itself</option>
+        </select>
+      </label>
+      <label>Map seed
+        <span class="seed-row">
+          <input id="new-seed" name="seed" type="number" min="0" max="4294967295" step="1" required>
+          <button id="new-random" type="button">Random</button>
+        </span>
+      </label>
+      <p class="hint">The same seed always gives the same map.</p>
+      <div class="dlg-buttons">
+        <button id="new-start" type="submit" value="start">Start</button>
+        <button id="new-cancel" type="submit" value="cancel">Cancel</button>
+      </div>
+      <hr>
+      <label>Or open a saved replay
+        <input id="new-replay" type="file" accept=".json,application/json">
+      </label>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-over">
+    <form method="dialog">
+      <h2>Game over</h2>
+      <p id="over-text"></p>
+      <div class="dlg-buttons">
+        <button id="over-replay" type="button">Watch the replay</button>
+        <button id="over-save" type="button">Save replay</button>
+        <button id="over-new" type="button">New game</button>
+        <button type="submit">Close</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

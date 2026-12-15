@@ -1,0 +1,20 @@
+{
+  "name": "tidebreak",
+  "version": "0.1.0",
+  "description": "A turn-based hex tactics game on a tidal coast, with its own AI opponent. Runs in the browser, no dependencies.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "bin": {
+    "tidebreak": "bin/tidebreak.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:ui": "node --test --test-concurrency=1 test/ui/*.test.js",
+    "serve": "node bin/tidebreak.js serve",
+    "match": "node bin/tidebreak.js match"
+  }
+}
